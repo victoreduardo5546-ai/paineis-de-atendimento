@@ -60,6 +60,10 @@ Ela também errou. No total de chamadas abandonadas, contou até quem ligou e de
 
 **O que eu faria diferente:** começaria anotando de onde vem cada número e o que entra na conta. Isso eu fui descobrindo no caminho.
 
+## Segurança
+
+Os painéis mostram dados da operação, então a segurança entrou como requisito: usar o ambiente corporativo da empresa, com login e acesso só para quem precisa. Por isso, o que está aqui é uma demonstração à parte.
+
 ## O que tem neste repositório
 
 Só a parte visual, funcionando com números inventados. Não há conexão com nenhum sistema, nem credencial ou dado de operação real. Prazos, metas e limites são exemplos. Nas telas antigas, números e nomes estão ocultos.
