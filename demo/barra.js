@@ -61,7 +61,7 @@
     const antiga = document.createElement('figure');
     antiga.className = 'tela-antiga';
     const legenda = document.createElement('figcaption');
-    legenda.textContent = `Antes: ${rotulo.toLowerCase()} no ${sistema}. Tela ilustrativa, com dados fictícios.`;
+    legenda.textContent = `Antes: ${rotulo.toLowerCase()} no ${sistema}. Tela real, com números e nomes ocultos.`;
     const imagem = new Image();
     imagem.src = `../docs/imagens/antes-${nome}.png`;
     imagem.alt = `Painel antigo de ${rotulo.toLowerCase()}, no ${sistema}`;

@@ -3,7 +3,7 @@
   const tvs = $('tvs');
   const botoes = [...document.querySelectorAll('[data-ver]')];
   const frases = {
-    antes: 'Três sistemas, cada painel com seu visual. Telas ilustrativas.',
+    antes: 'Três sistemas, cada painel com seu visual. Números e nomes estão ocultos.',
     agora: 'Três painéis no mesmo padrão, com dados fictícios.',
   };
 
