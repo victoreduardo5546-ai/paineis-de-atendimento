@@ -62,7 +62,13 @@ Ela também errou. No total de chamadas abandonadas, contou até quem ligou e de
 
 ## Segurança
 
-Os painéis mostram dados da operação, então a segurança entrou como requisito: usar o ambiente corporativo da empresa, com login e acesso só para quem precisa. Por isso, o que está aqui é uma demonstração à parte.
+Os painéis mostram dados da operação, então a gente procurou uma solução dentro do ambiente corporativo, em vez de uma ferramenta de fora. Os requisitos eram:
+
+- **Login corporativo.** Cada pessoa entra com a própria conta de trabalho, sem senha compartilhada.
+- **Acesso só para quem precisa.** Ter o link não basta. O acesso é liberado por pessoa.
+- **Dado protegido, não só a tela.** A permissão vale também para a consulta, e as credenciais não passam pelo navegador.
+
+Pelo mesmo motivo, o que está aqui é uma demonstração à parte.
 
 ## O que tem neste repositório
 

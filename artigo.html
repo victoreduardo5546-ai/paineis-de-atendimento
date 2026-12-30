@@ -31,31 +31,41 @@
     </div>
   </header>
   <main class="artigo">
-    <p>A gente sabia que queria mostrar três canais de atendimento na TV: telefone, e-mail e chat. Só não sabia como fazer.</p>
+    <p>As TVs já estavam encomendadas. A estrutura física, também. A gente sabia que queria mostrar três canais de atendimento: telefone, e-mail e chat. Só não sabia como fazer.</p>
     <p>Eu trabalho com experiência do cliente e não sou programador. Fui pesquisar e, com a ajuda da IA, descobri um jeito. Deu para deixar os três painéis no mesmo padrão, mesmo com três sistemas diferentes.</p>
 
     <h2>O que a gente precisava</h2>
-    <p>Acompanhar o atendimento enquanto ele acontecia. Quantas chamadas estão esperando? Há quanto tempo o e-mail mais antigo está na fila? Qual canal precisa de gente agora?</p>
-    <p>Cada canal até tinha um painel, mas dentro do próprio sistema e no padrão da ferramenta. Para ver os três, era preciso entrar em cada um.</p>
+    <p>A gente queria acompanhar o atendimento enquanto ele acontecia. Quantas chamadas estão esperando? Há quanto tempo o e-mail mais antigo está na fila? Qual canal precisa de gente agora?</p>
+    <p>Cada canal até tinha um painel, mas dentro do próprio sistema e no padrão da ferramenta. Um mostrava círculos coloridos, outro tinha vários gráficos, outro era uma grade de cartões. Para ver os três, era preciso entrar em cada um e se acostumar com cada visual.</p>
     <figure><a href="docs/imagens/antes-e-agora.png"><img src="docs/imagens/antes-e-agora.png" alt="Em cima, os painéis nativos do QueueMetrics, do Salesforce e do Freshdesk, com números e nomes ocultos. Embaixo, os três painéis novos no mesmo padrão, com dados fictícios"></a><figcaption>Antes, as telas de cada sistema, com números e nomes ocultos. Agora, os três no mesmo padrão, com dados fictícios. Clique para ampliar.</figcaption></figure>
 
     <h2>Como eu fiz</h2>
     <p>Eu conhecia o problema, as regras da operação e os números. O que eu não sabia era a parte técnica, e foi aí que a IA entrou: ela me ajudou a ler documentação, montar as consultas e escrever o código.</p>
     <ol class="passos">
-      <li><strong>Achei os dados</strong><span>Foram três pesquisas, uma para cada sistema. Em um deles eu travei, até voltar aos relatórios que a equipe já usava e perguntar como chegar naqueles números.</span></li>
-      <li><strong>Desenhei a tela</strong><span>Comecei pelo telefone, com dados inventados, testando versões. Fui discutindo com a equipe quais números mostrar, quais deixar de fora e que regras faziam sentido.</span></li>
-      <li><strong>Transformei regra em cálculo</strong><span>Eu explicava a regra, e a IA escrevia a conta. Depois eu conferia o resultado.</span></li>
-      <li><strong>Ajustei na TV</strong><span>De longe a tela é outra. Quando os painéis apareceram na TV, a gente foi ajustando junto.</span></li>
+      <li><strong>Achei os dados</strong><span>Foram três pesquisas, uma para cada sistema. Em um deles eu travei, até voltar aos relatórios que a equipe já usava e perguntar como chegar naqueles números. Em uns quatro dias, eu já consultava os três.</span></li>
+      <li><strong>Desenhei a tela</strong><span>Comecei pelo telefone, com dados inventados, testando versões. Fui discutindo com a equipe quais números mostrar, quais deixar de fora e que regras faziam sentido. Nem tudo que dá para medir precisa estar na TV.</span></li>
+      <li><strong>Transformei regra em cálculo</strong><span>Eu explicava a regra, a IA escrevia a conta, e eu conferia o resultado. Em cerca de uma semana, a primeira versão rodava no meu computador.</span></li>
+      <li><strong>Ajustei na TV</strong><span>De longe, a tela é outra. Quando os painéis apareceram na TV, a gente foi ajustando junto, até ficar fácil de bater o olho e entender.</span></li>
     </ol>
 
-    <h2 id="seguranca">A segurança entrou no projeto</h2>
-    <p>Os painéis mostram dados da operação, então não dava para colocar em qualquer lugar. Com o aumento dos ataques cibernéticos, isso pesou ainda mais.</p>
-    <p>Em vez de usar uma ferramenta de fora, a gente foi pesquisar o que já existia no ambiente corporativo da empresa. A ideia era ter login e acesso só para quem precisa. Isso entrou como requisito do projeto, junto com os números e o visual.</p>
-    <p>Pelo mesmo motivo, este site é uma demonstração à parte, com dados fictícios e sem ligação com nenhum sistema.</p>
+    <h2 id="seguranca">Onde colocar os painéis</h2>
+    <p>Quando os painéis começaram a funcionar, apareceu outra pergunta: onde colocar isso? Eles mostram dados da operação, então não podiam ficar em qualquer lugar. Com o aumento dos ataques cibernéticos, isso pesou ainda mais.</p>
+    <p>Em vez de usar uma ferramenta de fora, a gente foi pesquisar o que já existia no ambiente corporativo da empresa. Um colega achou um caminho, e fomos explorando juntos.</p>
+    <p>O que a gente procurava era:</p>
+    <ol class="passos">
+      <li><strong>Login corporativo</strong><span>Cada pessoa entra com a própria conta de trabalho, sem senha compartilhada.</span></li>
+      <li><strong>Acesso só para quem precisa</strong><span>Ter o link não basta. O acesso é liberado por pessoa.</span></li>
+      <li><strong>Dado protegido, não só a tela</strong><span>A permissão vale também para a consulta, e as credenciais não passam pelo navegador.</span></li>
+    </ol>
+    <p>Pelo mesmo motivo, os painéis deste site são uma demonstração à parte, com dados fictícios e sem ligação com nenhum sistema.</p>
 
     <h2>A IA errou, e eu precisei conferir</h2>
     <p>No começo, ela me trouxe um total de chamadas abandonadas que contava até quem ligou e desligou um segundo depois. No nosso indicador, a chamada só conta depois de um tempo mínimo de espera.</p>
-    <p>Percebi porque conhecia os números. Expliquei a regra, e a conta foi corrigida. Dali em diante, conferi tudo e bati os resultados com quem atende.</p>
+    <p>Percebi porque conhecia os números. Expliquei a regra, e a conta foi corrigida. Dali em diante, conferi tudo, quase como uma auditoria, e bati os resultados com quem atende.</p>
+    <p>A IA escreve uma conta errada com a mesma segurança que escreve uma certa. Quem conhece o negócio é que percebe a diferença.</p>
+
+    <h2>O chat eu fiz duas vezes</h2>
+    <p>Terminei o painel, publiquei e, no meio do caminho, o chat da empresa mudou de sistema. Eu precisei descobrir de novo de onde vinha cada número. A segunda vez foi mais fácil, porque o sistema novo eu já conhecia de outro painel.</p>
 
     <h2>Como ficou</h2>
     <section class="canal">
@@ -89,6 +99,7 @@
 
     <h2>O que mudou</h2>
     <p>Com os canais no mesmo padrão, dá para ver qual está demandando mais e deslocar pessoas enquanto ainda há tempo.</p>
+    <p>A equipe percebeu menos chamadas abandonadas e respostas mais rápidas no e-mail. Ainda não medi essa diferença, então por enquanto é percepção.</p>
     <p>Em um próximo projeto, eu começaria anotando de onde vem cada número e o que entra na conta. Isso eu fui descobrindo no caminho.</p>
     <p>Continuo sem ser programador. O que funcionou para mim foi levar um problema que eu conhecia bem e usar a IA na parte que eu não sabia fazer. Se você estiver fazendo algo parecido, vou gostar de trocar ideia.</p>
   </main>
