@@ -1,0 +1,13 @@
+name: Testes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 testes/test_sem_dados_reais.py
+      - run: find . -name '*.js' -print0 | xargs -0 -n1 node --check

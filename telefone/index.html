@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'">
+  <meta name="theme-color" content="#12362c">
+  <title>Painel de Operação · TEL</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/dashboard.css?v=18f077de">
+  <script src="../demo/relogio.js?v=1bf0d828"></script>
+  <script src="../demo/barra.js?v=35b2322b"></script>
+  <script src="../demo/telefone.js?v=33091195"></script>
+  <script src="assets/dashboard.js?v=e5b6f937" defer></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <header class="topbar">
+    <div class="logos">
+      </div>
+    <h1>Painel de Operação · TEL</h1>
+    <div class="updated">
+      <span class="overline">Última atualização</span>
+      <span id="updated">Carregando…</span>
+      <span class="state-pill" id="connection" role="status" data-level="loading">Conectando</span>
+    </div>
+  </header>
+
+  <main>
+    <p id="feedback" class="feedback" role="status" hidden></p>
+    <div class="summary">
+      <section class="summary-live" aria-labelledby="live-heading">
+        <div class="section-heading">
+          <h2 id="live-heading">Tempo real</h2>
+          <time id="live-time">Aguardando coleta</time>
+        </div>
+        <dl class="metrics">
+          <div class="metric" id="waiting">
+            <dt>Chamadas em espera</dt><dd><strong id="callsWaiting">—</strong></dd>
+            <dd id="longestWait" class="goal">Maior espera —</dd>
+          </div>
+          <div class="metric">
+            <dt>Agentes disponíveis</dt><dd><strong id="agentsAvailable">—</strong></dd>
+          </div>
+          <div class="metric">
+            <dt>Agentes em chamada</dt><dd><strong id="agentsInCall">—</strong></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="summary-daily" aria-labelledby="daily-heading">
+        <div class="section-heading">
+          <h2 id="daily-heading">Histórico de hoje</h2>
+          <time id="daily-time">Aguardando coleta</time>
+        </div>
+        <dl class="metrics">
+          <div class="metric">
+            <dt>Chamadas ofertadas</dt><dd><strong id="callsTotal">—</strong></dd>
+          </div>
+          <div class="metric" data-level="good">
+            <dt>Chamadas atendidas</dt><dd><strong id="callsAnswered">—</strong></dd>
+          </div>
+          <div class="metric" id="lost">
+            <dt>Perdidas após o limite</dt><dd><strong id="callsLost">—</strong></dd>
+            <dd id="lostRate" class="goal">Taxa de abandono —</dd>
+          </div>
+          <div class="metric" id="average">
+            <dt>Espera média</dt><dd><strong id="averageWaitingTimeSeconds">—</strong></dd>
+            <dd class="goal">Nas atendidas</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="body-grid">
+      <section class="card plot-card" aria-labelledby="chart-heading">
+        <div class="card-header">
+          <h2 id="chart-heading">Chamadas atendidas</h2>
+          <div class="chart-controls">
+            <span class="chart-timer" role="timer" aria-label="Tempo até a próxima visualização" title="Próxima visualização do gráfico">
+              <svg id="chart-hourglass" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="sand-top"><rect class="sand-drain" x="6" y="3.6" width="8" height="5.8"/></clipPath>
+                  <clipPath id="sand-bottom"><rect class="sand-fill" x="6" y="10.7" width="8" height="6.1"/></clipPath>
+                </defs>
+                <path d="M6.7 3.6h6.6V5c0 1.5-1.5 2.8-3.3 4.2C8.2 7.8 6.7 6.5 6.7 5Z" fill="currentColor" clip-path="url(#sand-top)"/>
+                <path d="M10 10.8c1.8 1.4 3.3 2.7 3.3 4.2v1.7H6.7V15c0-1.5 1.5-2.8 3.3-4.2Z" fill="currentColor" clip-path="url(#sand-bottom)"/>
+                <path class="sand-stream" d="M10 9.2v5.4" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-dasharray=".35 1.3"/>
+                <path d="M4 2h12M4 18h12M6 2v3c0 2 2 3.5 4 5-2 1.5-4 3-4 5v3m8-16v3c0 2-2 3.5-4 5 2 1.5 4 3 4 5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="chart-countdown">—</span>
+            </span>
+            <div class="chart-modes" role="group" aria-label="Visualização do gráfico">
+              <button type="button" data-chart-mode="cumulative" aria-pressed="true">Acumulado</button>
+              <button type="button" data-chart-mode="hourly" aria-pressed="false">Por hora</button>
+            </div>
+          </div>
+        </div>
+        <div id="chart" role="img" aria-label="Aguardando relatório de chamadas">
+          <p class="chart-empty">Aguardando relatório de chamadas.</p>
+        </div>
+        <p id="chart-caption" class="chart-caption">Acumulado desde 00h</p>
+      </section>
+      <div class="details-grid">
+        <div class="agents">
+          <section class="card mini-card" aria-labelledby="online-heading">
+            <div class="card-header">
+              <h2 id="online-heading">Agentes em operação</h2>
+              <span class="hint" id="online-count">—</span>
+            </div>
+            <ul class="mini-list online-list" id="online-list"></ul>
+            <p class="empty" id="online-empty">Aguardando dados de presença.</p>
+          </section>
+          <section class="card mini-card" aria-labelledby="ranking-heading">
+            <div class="card-header">
+              <h2 id="ranking-heading">Atendimentos por agente</h2>
+            </div>
+            <div class="table-wrap">
+              <table id="ranking" hidden>
+                <thead class="sr-only"><tr><th scope="col">Agente</th><th scope="col">Atendidas hoje</th></tr></thead>
+                <tbody id="ranking-body"></tbody>
+              </table>
+            </div>
+            <p class="empty" id="ranking-empty">Aguardando relatório de chamadas.</p>
+            <p class="panel-note" id="unattributed" hidden></p>
+          </section>
+        </div>
+        <section class="card mini-card queue-card" aria-labelledby="queues-heading">
+          <div class="card-header">
+            <h2 id="queues-heading">Chamadas por fila</h2>
+            <span class="hint">Hoje</span>
+          </div>
+          <div class="table-wrap">
+            <table id="queues" class="queue-table" hidden>
+              <thead><tr><th scope="col">Fila</th><th scope="col">Ofertadas</th><th scope="col">Atendidas</th><th scope="col">Não atendidas</th></tr></thead>
+              <tbody id="queues-body"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="queues-empty">Aguardando dados das filas.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Demonstração com dados fictícios</span>
+    <div class="footer-right">
+      <a class="dashboard-link" href="historico.html">Histórico</a>
+      <button type="button" id="refresh">Atualizar agora</button>
+      <button type="button" id="fullscreen">Tela cheia</button>
+    </div>
+  </footer>
+</body>
+</html>

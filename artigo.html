@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'">
+  <title>Como usei a IA para criar três painéis de atendimento</title>
+  <meta name="description" content="Como foi, dos relatórios até a TV.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Como usei a IA para criar três painéis de atendimento">
+  <meta property="og:description" content="Como foi, dos relatórios até a TV.">
+  <meta property="og:image" content="https://victoreduardo5546-ai.github.io/paineis-de-atendimento/docs/imagens/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site/site.css?v=c63685a8">
+</head>
+<body>
+  <header class="parede">
+    <div class="topo">
+      <a href="index.html">Victor Eduardo</a>
+      <nav aria-label="Páginas">
+        <a href="index.html">Início</a>
+        <a href="index.html#sobre">Quem sou eu</a>
+        <a href="index.html#testar">Painéis</a>
+        <a href="https://github.com/victoreduardo5546-ai/paineis-de-atendimento">Código no GitHub</a>
+      </nav>
+    </div>
+    <div class="capa">
+      <h1>Como usei a IA para criar três painéis de atendimento</h1>
+      <p>Como foi, dos relatórios até a TV.</p>
+    </div>
+  </header>
+  <main class="artigo">
+    <p>A gente sabia que queria mostrar três canais de atendimento na TV: telefone, e-mail e chat. Só não sabia como fazer.</p>
+    <p>Eu trabalho com experiência do cliente e não sou programador. Fui pesquisar e, com a ajuda da IA, descobri um jeito. Deu para deixar os três painéis no mesmo padrão, mesmo com três sistemas diferentes.</p>
+
+    <h2>O que a gente precisava</h2>
+    <p>Acompanhar o atendimento enquanto ele acontecia. Quantas chamadas estão esperando? Há quanto tempo o e-mail mais antigo está na fila? Qual canal precisa de gente agora?</p>
+    <p>Cada canal até tinha um painel, mas dentro do próprio sistema e no padrão da ferramenta. Para ver os três, era preciso entrar em cada um.</p>
+    <figure><a href="docs/imagens/antes-e-agora.png"><img src="docs/imagens/antes-e-agora.png" alt="Em cima, ilustrações de três painéis nativos diferentes. Embaixo, os três painéis novos no mesmo padrão, com dados fictícios"></a><figcaption>Antes, um painel diferente em cada sistema, em telas ilustrativas. Agora, os três no mesmo padrão, com dados fictícios. Clique para ampliar.</figcaption></figure>
+
+    <h2>Como eu fiz</h2>
+    <p>Eu conhecia o problema, as regras da operação e os números. O que eu não sabia era a parte técnica, e foi aí que a IA entrou: ela me ajudou a ler documentação, montar as consultas e escrever o código.</p>
+    <ol class="passos">
+      <li><strong>Achei os dados</strong><span>Foram três pesquisas, uma para cada sistema. Em um deles eu travei, até voltar aos relatórios que a equipe já usava e perguntar como chegar naqueles números.</span></li>
+      <li><strong>Desenhei a tela</strong><span>Comecei pelo telefone, com dados inventados, testando versões. Fui discutindo com a equipe quais números mostrar, quais deixar de fora e que regras faziam sentido.</span></li>
+      <li><strong>Transformei regra em cálculo</strong><span>Eu explicava a regra, e a IA escrevia a conta. Depois eu conferia o resultado.</span></li>
+      <li><strong>Ajustei na TV</strong><span>De longe a tela é outra. Quando os painéis apareceram na TV, a gente foi ajustando junto.</span></li>
+    </ol>
+
+    <h2>A IA errou, e eu precisei conferir</h2>
+    <p>No começo, ela me trouxe um total de chamadas abandonadas que contava até quem ligou e desligou um segundo depois. No nosso indicador, a chamada só conta depois de um tempo mínimo de espera.</p>
+    <p>Percebi porque conhecia os números. Expliquei a regra, e a conta foi corrigida. Dali em diante, conferi tudo e bati os resultados com quem atende.</p>
+
+    <h2>Como ficou</h2>
+    <section class="canal">
+      <h3>Telefone</h3>
+      <a href="telefone/index.html"><img src="docs/imagens/telefone.png" alt="Abrir o painel de telefone, com dados fictícios"></a>
+      <ul>
+        <li>Quem está esperando, quem está disponível e quem está em chamada</li>
+        <li>Chamadas atendidas por hora, por fila e por pessoa, e quantas se perderam no dia</li>
+        <li>Alerta quando a espera passa do limite ou não há ninguém disponível</li>
+      </ul>
+    </section>
+    <section class="canal">
+      <h3>E-mail</h3>
+      <a href="email/index.html"><img src="docs/imagens/email.png" alt="Abrir o painel de e-mail, com dados fictícios"></a>
+      <ul>
+        <li>Quantos chegam e quantos são fechados ao longo do dia</li>
+        <li>Quais estão perto de estourar o prazo e qual é o mais antigo</li>
+        <li>Qual departamento está demandando mais</li>
+      </ul>
+    </section>
+    <section class="canal">
+      <h3>Chat</h3>
+      <a href="chat/index.html"><img src="docs/imagens/chat.png" alt="Abrir o painel de chat, com dados fictícios"></a>
+      <ul>
+        <li>Tempo da primeira resposta, entre respostas e até encerrar</li>
+        <li>O que a assistente de IA encerrou e o que as pessoas encerraram, em contas separadas</li>
+        <li>Quem está online e com quantas conversas</li>
+      </ul>
+    </section>
+    <p class="nota-canais">Clique em uma tela para abrir o painel com dados fictícios.</p>
+
+    <h2>O que mudou</h2>
+    <p>Com os canais no mesmo padrão, dá para ver qual está demandando mais e deslocar pessoas enquanto ainda há tempo.</p>
+    <p>Em um próximo projeto, eu começaria anotando de onde vem cada número e o que entra na conta. Isso eu fui descobrindo no caminho.</p>
+    <p>Continuo sem ser programador. O que funcionou para mim foi levar um problema que eu conhecia bem e usar a IA na parte que eu não sabia fazer. Se você estiver fazendo algo parecido, vou gostar de trocar ideia.</p>
+  </main>
+  <footer class="rodape">
+    <span>Demonstração com dados fictícios, sem ligação com nenhum sistema.</span>
+    <a href="index.html">Voltar ao início</a>
+  </footer>
+</body>
+</html>

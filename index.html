@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'">
+  <title>Como usei a IA para criar três painéis de atendimento</title>
+  <meta name="description" content="Telefone, e-mail e chat no mesmo padrão, mesmo com três sistemas diferentes. Um projeto de Victor Eduardo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Como usei a IA para criar três painéis de atendimento">
+  <meta property="og:description" content="Telefone, e-mail e chat no mesmo padrão, mesmo com três sistemas diferentes.">
+  <meta property="og:url" content="https://victoreduardo5546-ai.github.io/paineis-de-atendimento/">
+  <meta property="og:image" content="https://victoreduardo5546-ai.github.io/paineis-de-atendimento/docs/imagens/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site/site.css?v=c63685a8">
+</head>
+<body>
+  <header class="parede">
+    <div class="topo">
+      <a href="index.html">Victor Eduardo</a>
+      <nav aria-label="Páginas">
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="#sobre">Quem sou eu</a>
+        <a href="#testar">Painéis</a>
+        <a href="artigo.html">Artigo</a>
+        <a href="https://github.com/victoreduardo5546-ai/paineis-de-atendimento">Código no GitHub</a>
+      </nav>
+    </div>
+    <div class="abertura">
+      <h1>Como usei a IA para criar três painéis de atendimento</h1>
+      <div>
+        <p>A gente queria mostrar telefone, e‑mail e chat na TV, e só não sabia como fazer. Fui pesquisar e, com a ajuda da IA, descobri um jeito.</p>
+        <a class="acao" href="artigo.html">Ler como foi</a>
+      </div>
+    </div>
+    <div class="chave" role="group" aria-label="Escolher o que aparece nas TVs">
+      <button type="button" data-ver="antes" aria-pressed="false">Antes</button>
+      <button type="button" data-ver="agora" aria-pressed="true">Agora</button>
+    </div>
+    <ul class="tvs" id="tvs">
+      <li><a class="tv" href="telefone/index.html"><span class="tela"><img src="docs/imagens/telefone.png" alt="Painel de telefone" data-nome="telefone" width="1600" height="900"></span><strong>Telefone</strong><span data-antes="No QueueMetrics" data-agora="Fila, agentes e chamadas do dia">Fila, agentes e chamadas do dia</span></a></li>
+      <li><a class="tv" href="email/index.html"><span class="tela"><img src="docs/imagens/email.png" alt="Painel de e-mail" data-nome="email" width="1600" height="900"></span><strong>E-mail</strong><span data-antes="No Salesforce" data-agora="O que chega, o que fecha e o que espera">O que chega, o que fecha e o que espera</span></a></li>
+      <li><a class="tv" href="chat/index.html"><span class="tela"><img src="docs/imagens/chat.png" alt="Painel de chat" data-nome="chat" width="1600" height="900"></span><strong>Chat</strong><span data-antes="No Freshdesk" data-agora="Tempos, volume, pessoas e assistente de IA">Tempos, volume, pessoas e assistente de IA</span></a></li>
+    </ul>
+    <p class="situacao" id="situacao" aria-live="polite">Três painéis no mesmo padrão, com dados fictícios.</p>
+  </header>
+
+  <main>
+    <section class="sobre" id="sobre">
+      <div class="conteudo">
+        <img src="site/victor-eduardo.jpg" alt="Victor Eduardo" width="200" height="200">
+        <h2>Quem sou eu</h2>
+        <div>
+          <p>Sou o Victor Eduardo. Trabalho com experiência do cliente e melhoria contínua, e gosto de usar tecnologia para resolver problema do dia a dia.</p>
+          <p>Não sou programador. Mergulhei de cabeça nos painéis, com a ajuda da IA, mas não decidi tudo sozinho. Ao longo do projeto, fui discutindo com a equipe quais números mostrar, quais deixar de fora e que regras faziam sentido. Quando as telas foram para a TV, fizemos os ajustes juntos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="conteudo resumo" aria-label="Resumo do projeto">
+      <h2>O que a gente tinha</h2>
+      <p>Três sistemas, cada um com seu painel e no padrão da sua ferramenta. Para acompanhar os três canais, era preciso entrar em cada sistema.</p>
+      <h2>O que eu fiz</h2>
+      <p>Eu conhecia o problema e os números, mas não a parte técnica. Com a ajuda da IA, pesquisei como buscar os números, desenhei as telas com dados fictícios e fui ajustando com a equipe até chegar no mesmo padrão para os três.</p>
+      <h2>O que tem neste site</h2>
+      <p>Uma demonstração, feita à parte. Todos os nomes e números são inventados, e as telas não têm ligação com nenhum sistema.</p>
+      <h2>Como está hoje</h2>
+      <p>Os três painéis seguem o mesmo padrão. Dá para ver qual canal está demandando mais e deslocar pessoas durante o expediente.</p>
+    </section>
+
+    <section class="conteudo testar" id="testar">
+      <h2>Abra os painéis e teste</h2>
+      <ul>
+        <li><a href="telefone/index.html"><strong>Telefone</strong><span>Alterne o gráfico entre acumulado e por hora, e abra o Histórico para consultar outros dias.</span></a></li>
+        <li><a href="email/index.html"><strong>E-mail</strong><span>Passe para a segunda tela com as setas e use “Período” para ver outras datas.</span></a></li>
+        <li><a href="chat/index.html"><strong>Chat</strong><span>Compare as conversas encerradas pela assistente de IA e pelas pessoas, em linhas separadas.</span></a></li>
+      </ul>
+      <p class="dica">Em cada painel, o botão “Ver como era antes” mostra uma ilustração do painel anterior.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>Demonstração com dados fictícios. As telas de antes são ilustrações.</span>
+    <a href="artigo.html">Ler o artigo</a>
+  </footer>
+
+  <script src="site/inicio.js?v=d2ed78f9"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'none'">
+  <title>Histórico · TEL</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/dashboard.css?v=18f077de">
+  <link rel="stylesheet" href="assets/historico.css?v=55ef6999">
+  <script src="../demo/relogio.js?v=1bf0d828"></script>
+  <script src="../demo/barra.js?v=35b2322b"></script>
+  <script src="../demo/telefone.js?v=33091195"></script>
+  <script src="assets/historico.js?v=8e092378" defer></script>
+</head>
+<body class="history">
+  <header class="topbar history-topbar">
+    <div class="logos">
+      </div>
+    <h1>Histórico · TEL</h1>
+    <a class="dashboard-link live-link" href="index.html">Tempo real</a>
+  </header>
+  <main class="history-main">
+    <section class="card filters" aria-labelledby="period-heading">
+      <h2 id="period-heading">Período de análise</h2>
+      <form id="period-form">
+        <label>Data inicial<input required type="date" name="inicio" id="start"></label>
+        <label>Data final<input required type="date" name="fim" id="end"></label>
+        <button type="submit" class="query-button">Consultar</button>
+        <div class="presets" aria-label="Períodos rápidos">
+          <button type="button" data-days="1">Ontem</button>
+          <button type="button" data-days="3">Últimos 3 dias</button>
+          <button type="button" data-days="7">Últimos 7 dias</button>
+        </div>
+      </form>
+      <p class="period-hint">Até 31 dias por consulta. Os atalhos consideram dias completos.</p>
+    </section>
+    <p id="history-feedback" role="status"></p>
+    <section id="history-result" hidden aria-labelledby="result-heading">
+      <div class="section-heading">
+        <h2 id="result-heading">Resultados do período</h2>
+        <p id="result-scope" class="hint"></p>
+      </div>
+      <dl class="history-metrics">
+        <div class="metric"><dt>Chamadas com desfecho</dt><dd><strong id="finalized">—</strong></dd><dd class="goal">Atendidas e não atendidas</dd></div>
+        <div class="metric" data-level="good"><dt>Atendidas</dt><dd><strong id="answered">—</strong></dd><dd class="goal" id="answer-rate"></dd></div>
+        <div class="metric"><dt>Não atendidas</dt><dd><strong id="unanswered">—</strong></dd><dd class="goal" id="lost-limit"></dd></div>
+        <div class="metric"><dt>Atendidas dentro do limite</dt><dd><strong id="within-limit">—</strong></dd><dd class="goal" id="wait-samples"></dd></div>
+        <div class="metric"><dt>Espera média</dt><dd><strong id="average-wait">—</strong></dd><dd class="goal">Das chamadas atendidas</dd></div>
+        <div class="metric"><dt>Duração média</dt><dd><strong id="average-talk">—</strong></dd><dd class="goal">Das chamadas atendidas</dd></div>
+      </dl>
+      <section class="card history-chart" aria-labelledby="trend-heading">
+        <h2 id="trend-heading">Chamadas atendidas por dia</h2>
+        <div class="trend-wrap"><ol id="trend" class="trend"></ol></div>
+        <p id="trend-note" class="panel-note" hidden></p>
+      </section>
+      <div class="history-tables">
+        <section class="card" aria-labelledby="history-queues-heading">
+          <h2 id="history-queues-heading">Chamadas por fila</h2>
+          <table class="queue-table">
+            <thead><tr><th scope="col">Fila</th><th scope="col">Ofertadas</th><th scope="col">Atendidas</th><th scope="col">Não atendidas</th></tr></thead>
+            <tbody id="history-queues"></tbody>
+          </table>
+        </section>
+        <section class="card" aria-labelledby="history-agents-heading">
+          <h2 id="history-agents-heading">Atendimentos por agente</h2>
+          <table>
+            <thead><tr><th scope="col">Agente</th><th scope="col">Atendidas</th></tr></thead>
+            <tbody id="history-agents"></tbody>
+          </table>
+          <p id="agent-note" class="panel-note" hidden></p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>Demonstração com dados fictícios</footer>
+</body>
+</html>
